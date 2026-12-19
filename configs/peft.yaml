@@ -1,0 +1,54 @@
+# Main PEFT configuration. Sibling training.yaml and resources.yaml are merged
+# automatically by slurm/config_loader.py (the main file wins on conflicts).
+experiment:
+  name: peft-lora
+  # dir: /shared/work/experiments/exp_001
+
+cluster:
+  site_profile: default
+
+model:
+  # Local path or Hugging Face model id. For local paths, verify visibility on compute nodes.
+  name_or_path: /shared/models/Llama-3.1-8B-Instruct
+  parameters_b: 8.0
+  torch_dtype: bfloat16
+  trust_remote_code: false
+
+peft:
+  method: lora              # lora | qlora | ia3 | adalora | prefix_tuning | prompt_tuning
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules: all-linear
+  bias: none
+
+quantization: {}            # for QLoRA: load_in_4bit: true, bnb_4bit_quant_type: nf4
+
+dataset:
+  train_file: /shared/data/train.jsonl
+  validation_file: /shared/data/val.jsonl
+  format: text              # text | messages
+  text_field: text
+  seed: 42
+
+distributed:
+  launcher: torchrun        # torchrun | accelerate; single GPU always uses python directly
+  backend: nccl
+  master_port: auto
+
+evaluation:
+  run_after_training: true
+  script: scripts/evaluate.py
+
+planning:
+  safety_factor: 1.15
+  time_safety_factor: 1.3
+  usable_gpu_memory_fraction: 0.90
+  host_memory_gb_per_gpu: 32
+  min_host_memory_gb: 32
+  workspace_gb: 1.5
+  cpus_per_gpu: 8
+  min_cpus_per_gpu: 2
+  launch_overhead_minutes: 5
+  min_walltime_minutes: 15
+  walltime_rounding_minutes: 15

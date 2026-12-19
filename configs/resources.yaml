@@ -1,0 +1,13 @@
+# Resource request. Null values are filled from the site profile or planner
+# defaults; partition/account/qos must come from the cluster administrator.
+resources:
+  partition: null
+  account: null
+  qos: null
+  nodes: 1
+  gpus_per_node: 1
+  gpu_type: null
+  gpu_memory_gb: null
+  cpus_per_task: null
+  memory: null
+  time: null

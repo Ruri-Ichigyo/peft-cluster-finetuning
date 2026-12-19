@@ -1,0 +1,17 @@
+# Example Accelerate multi-node / multi-GPU configuration.
+# Prefer passing --num_machines, --machine_rank, --main_process_ip,
+# --main_process_port on the command line for Slurm jobs (see
+# slurm/generate_sbatch.py), because node rank and IP are per-job values.
+compute_environment: LOCAL_MACHINE
+debug: false
+distributed_type: MULTI_GPU
+mixed_precision: bf16
+num_machines: 1
+num_processes: 2
+machine_rank: 0
+main_process_ip: null
+main_process_port: null
+use_cpu: false
+rdzv_backend: static
+same_network: true
+enable_cpu_affinity: false

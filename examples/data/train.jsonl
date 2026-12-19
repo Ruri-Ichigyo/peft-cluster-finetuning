@@ -1,0 +1,16 @@
+{"text": "### Instruction:\nWhat is Slurm?\n\n### Response:\nSlurm is an open-source workload manager for HPC clusters. It allocates compute nodes, schedules batch jobs, and tracks job state."}
+{"text": "### Instruction:\nWhat does sinfo show?\n\n### Response:\nsinfo reports the partitions, nodes, and states of a Slurm cluster, including GPU resources when configured."}
+{"text": "### Instruction:\nWhy should training not run on a login node?\n\n### Response:\nLogin nodes are shared for editing and submission; running training there steals CPU and memory from other users and may violate cluster policy."}
+{"text": "### Instruction:\nWhat is LoRA?\n\n### Response:\nLoRA freezes the base model and trains low-rank adapter matrices, so only a small fraction of parameters is updated."}
+{"text": "### Instruction:\nWhen is QLoRA useful?\n\n### Response:\nQLoRA combines 4-bit quantization with LoRA adapters to reduce GPU memory, which helps fit large models on smaller GPUs."}
+{"text": "### Instruction:\nWhat is a checkpoint?\n\n### Response:\nA checkpoint is a saved snapshot of model, optimizer, and scheduler state used to resume training after interruption."}
+{"text": "### Instruction:\nWhat is torchrun?\n\n### Response:\ntorchrun launches distributed PyTorch processes, sets rank and world-size variables, and performs rendezvous between nodes."}
+{"text": "### Instruction:\nWhat is NCCL?\n\n### Response:\nNCCL is NVIDIA's collective communication library for multi-GPU and multi-node synchronization."}
+{"text": "### Instruction:\nWhat is GPFS?\n\n### Response:\nGPFS is a shared parallel filesystem used by HPC clusters so login and compute nodes see the same files."}
+{"text": "### Instruction:\nWhy use gradient checkpointing?\n\n### Response:\nGradient checkpointing trades extra computation for lower activation memory, helping prevent GPU out-of-memory errors."}
+{"text": "### Instruction:\nWhat is an sbatch script?\n\n### Response:\nAn sbatch script declares Slurm resources with #SBATCH directives and then runs the job command on compute nodes."}
+{"text": "### Instruction:\nWhat does squeue show?\n\n### Response:\nsqueue shows queued and running jobs, including job IDs, states, partitions, and assigned nodes."}
+{"text": "### Instruction:\nWhat does sacct show?\n\n### Response:\nsacct reports accounting history for jobs, including exit codes and elapsed time."}
+{"text": "### Instruction:\nWhat is a site profile?\n\n### Response:\nA site profile records cluster-specific Slurm settings, environment activation, storage paths, and distributed settings."}
+{"text": "### Instruction:\nWhy persist a job ID?\n\n### Response:\nPersisting the job ID and experiment state lets an agent query or recover a run in a later session without waiting."}
+{"text": "### Instruction:\nWhat is the purpose of a validation set?\n\n### Response:\nA validation set measures generalization and helps detect overfitting before deployment."}

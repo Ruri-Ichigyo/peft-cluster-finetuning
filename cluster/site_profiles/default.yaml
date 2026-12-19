@@ -1,0 +1,53 @@
+# Generic defaults. Partition, account, QoS, and software environment are
+# intentionally unset; copy this file and fill them from your cluster admin.
+schema_version: 1
+cluster:
+  name: default
+  scheduler: slurm
+  notes: "Fill slurm.*, environment.*, and storage.work_dir for your cluster."
+
+slurm:
+  partition: null
+  account: null
+  qos: null
+  gpu_request: gres            # gres | gpus_per_node
+  gres_include_gpu_type: false
+  gres_gpu_type: null
+  module_purge: false
+
+limits:
+  max_gpus: null
+  max_cpus: null
+  max_walltime_minutes: null
+  max_memory_gb: null
+  source: null
+
+resources:
+  nodes: null
+  gpus_per_node: null
+  gpu_type: null
+  gpu_memory_gb: null
+  cpus_per_task: null
+  memory: null
+  time: null
+
+environment:
+  setup_method: none           # none | modules | venv | conda
+  modules: []
+  venv_path: null
+  conda_env: null
+  conda_sh: null
+  python: python
+
+storage:
+  work_dir: null
+  experiments_subdir: experiments
+
+distributed:
+  launcher: torchrun
+  backend: nccl
+  master_port: auto
+  nccl:
+    debug: null
+    socket_ifname: null
+    ib_disable: null

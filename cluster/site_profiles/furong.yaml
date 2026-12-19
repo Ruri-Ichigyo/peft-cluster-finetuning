@@ -1,0 +1,59 @@
+# Site profile for the furong cluster (discovered 2026-12-19 from the login node).
+# Slurm 24.05.6; GPFS shared storage.
+# Partitions:
+#   GPU1: 4 nodes x 4x RTX 3090 24GB  (gpu[01-04])
+#   GPU2: 7 nodes x 8x RTX 3090 24GB  (gpu[05-11])
+#   GPU3: 2 nodes x 8x A800-SXM4-80GB (gpu[12-13])
+# QoS: normal. The user's default Slurm account is used when account is null.
+# Verify limits/partitions with query_partitions.py before relying on them.
+schema_version: 1
+cluster:
+  name: furong
+  scheduler: slurm
+  notes: "Discovered from sinfo/scontrol/sacctmgr on 2026-12-19; verify live limits before large runs."
+
+slurm:
+  partition: GPU1
+  account: null
+  qos: normal
+  gpu_request: gres
+  gres_include_gpu_type: false
+  gres_gpu_type: null
+  module_purge: false
+
+limits:
+  max_gpus: null
+  max_cpus: null
+  max_walltime_minutes: null
+  max_memory_gb: null
+  source: null
+
+resources:
+  nodes: null
+  gpus_per_node: null
+  gpu_type: null
+  gpu_memory_gb: null
+  cpus_per_task: null
+  memory: null
+  time: null
+
+environment:
+  setup_method: venv
+  modules: []
+  venv_path: $HOME/venvs/peft-cluster
+  conda_env: null
+  conda_sh: null
+  python: python
+
+storage:
+  work_dir: $HOME/peft-cluster-runs
+  experiments_subdir: experiments
+
+distributed:
+  launcher: torchrun
+  backend: nccl
+  master_port: auto
+  nccl:
+    debug: null
+    socket_ifname: null
+    ib_disable: null

@@ -1,0 +1,53 @@
+# EXAMPLE ONLY: 8x H100 80GB nodes with Conda activation.
+# Replace every value with your cluster administrator's real configuration.
+schema_version: 1
+cluster:
+  name: cluster_b
+  scheduler: slurm
+  notes: "Example profile; verify partition/account/QoS with query_partitions.py."
+
+slurm:
+  partition: gpu-h100
+  account: ml
+  qos: high
+  gpu_request: gpus_per_node
+  gres_include_gpu_type: false
+  gres_gpu_type: null
+  module_purge: false
+
+limits:
+  max_gpus: null
+  max_cpus: null
+  max_walltime_minutes: 2880
+  max_memory_gb: null
+  source: "example only; query sacctmgr for live limits"
+
+resources:
+  nodes: null
+  gpus_per_node: null
+  gpu_type: H100-SXM5-80GB
+  gpu_memory_gb: 80
+  cpus_per_task: 64
+  memory: 256G
+  time: "48:00:00"
+
+environment:
+  setup_method: conda
+  modules: []
+  venv_path: null
+  conda_env: peft
+  conda_sh: /opt/conda/etc/profile.d/conda.sh
+  python: python
+
+storage:
+  work_dir: /lustre/$USER/peft-runs
+  experiments_subdir: experiments
+
+distributed:
+  launcher: accelerate
+  backend: nccl
+  master_port: auto
+  nccl:
+    debug: null
+    socket_ifname: null
+    ib_disable: null

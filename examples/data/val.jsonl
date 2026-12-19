@@ -1,0 +1,4 @@
+{"text": "### Instruction:\nWhat is a partition in Slurm?\n\n### Response:\nA partition is a group of compute nodes with shared scheduling limits, such as a GPU queue."}
+{"text": "### Instruction:\nWhat is LoRA rank?\n\n### Response:\nLoRA rank controls the size of the low-rank adapter matrices and therefore adapter capacity and memory use."}
+{"text": "### Instruction:\nWhy monitor a Slurm job?\n\n### Response:\nMonitoring detects failures, tracks progress, and tells the agent when results can be collected."}
+{"text": "### Instruction:\nWhat should be collected after training?\n\n### Response:\nCollect logs, adapter weights, checkpoints, evaluation metrics, and a readable report."}

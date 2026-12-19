@@ -1,0 +1,55 @@
+# EXAMPLE ONLY: 4x A100 80GB nodes with Environment Modules.
+# Replace every value with your cluster administrator's real configuration.
+schema_version: 1
+cluster:
+  name: cluster_a
+  scheduler: slurm
+  notes: "Example profile; verify partition/account/QoS with query_partitions.py."
+
+slurm:
+  partition: gpu
+  account: research
+  qos: normal
+  gpu_request: gres
+  gres_include_gpu_type: true
+  gres_gpu_type: a100
+  module_purge: true
+
+limits:
+  max_gpus: null
+  max_cpus: null
+  max_walltime_minutes: 1440
+  max_memory_gb: null
+  source: "example only; query sacctmgr for live limits"
+
+resources:
+  nodes: null
+  gpus_per_node: null
+  gpu_type: A100-SXM4-80GB
+  gpu_memory_gb: 80
+  cpus_per_task: 32
+  memory: 128G
+  time: "24:00:00"
+
+environment:
+  setup_method: modules
+  modules:
+    - cuda/12.4
+    - python/3.11
+  venv_path: null
+  conda_env: null
+  conda_sh: null
+  python: python
+
+storage:
+  work_dir: /shared/work/peft-runs
+  experiments_subdir: experiments
+
+distributed:
+  launcher: torchrun
+  backend: nccl
+  master_port: auto
+  nccl:
+    debug: null
+    socket_ifname: null
+    ib_disable: null
