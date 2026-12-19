@@ -316,8 +316,12 @@ def build_training_args(
         if key == "eval_strategy" and "eval_strategy" not in params and "evaluation_strategy" in params:
             target_key = "evaluation_strategy"
         if key == "warmup_ratio" and "warmup_ratio" not in params:
-            # Newer Transformers accepts fractional warmup_steps; leave unset when unsure.
-            warnings.append("warmup_ratio is not supported by this Transformers version; ignored")
+            warmup_ann = str(params.get("warmup_steps").annotation).lower() if "warmup_steps" in params else ""
+            if "float" in warmup_ann:
+                # Transformers 5.x: a fractional warmup_steps is interpreted as a ratio.
+                adapted["warmup_steps"] = float(value)
+            else:
+                warnings.append("warmup_ratio is not supported by this Transformers version; ignored")
             continue
         if target_key in params:
             adapted[target_key] = value
